@@ -1,0 +1,525 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nada Mohamed Khalil Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dashboard-style single page. Sticky nav, hero with live metric panel, project grid opening into detail dialogs. */
+/* Palette: formal. Ivory-white ground, navy primary, steel-blue labels, burgundy accent, muted brass highlight. */
+:root{
+  --bg:#FBFBFC; --surface:#F1F3F7; --surface-2:#FFFFFF; --fg:#14213D; --muted:#5B6577;
+  --line:rgba(20,33,61,.13); --sage-ink:#2F5D8C; --gold-ink:#1F3A5F; --terra-ink:#7A2E3A;
+  --gold-fill:#C2A15F; --on-gold:#14213D; --sage-fill:#1F3A5F; --on-sage:#FFFFFF;
+  --glow1:rgba(31,58,95,.05); --glow2:rgba(122,46,58,.03);
+  --shadow:0 1px 2px rgba(20,33,61,.05),0 8px 24px rgba(20,33,61,.06);
+  --f-display:"Source Serif 4","Georgia",serif;
+  --f-body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1726; --surface:#18233A; --surface-2:#141E33; --fg:#E8ECF4; --muted:#A5AFC2;
+  --line:rgba(232,236,244,.14); --sage-ink:#8FB3E0; --gold-ink:#A9C4EC; --terra-ink:#E0909D;
+  --gold-fill:#C9A86A; --on-gold:#14213D; --sage-fill:#7FA6D9; --on-sage:#0F1726;
+  --glow1:rgba(127,166,217,.10); --glow2:rgba(224,144,157,.05);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1726; --surface:#18233A; --surface-2:#141E33; --fg:#E8ECF4; --muted:#A5AFC2;
+  --line:rgba(232,236,244,.14); --sage-ink:#8FB3E0; --gold-ink:#A9C4EC; --terra-ink:#E0909D;
+  --gold-fill:#C9A86A; --on-gold:#14213D; --sage-fill:#7FA6D9; --on-sage:#0F1726;
+  --glow1:rgba(127,166,217,.10); --glow2:rgba(224,144,157,.05);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);background-image:radial-gradient(60% 420px at 100% 0,var(--glow1),transparent),radial-gradient(50% 520px at 0 28%,var(--glow2),transparent);background-repeat:no-repeat;color:var(--fg);font:400 16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:1120px;margin-inline:auto}
+:focus-visible{outline:2px solid var(--terra-ink);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font-family:var(--f-display);font-weight:700;text-decoration:none;white-space:nowrap}
+.brand i{font-style:normal;color:var(--terra-ink)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.links a{padding:8px 12px;border-radius:99px;text-decoration:none;font-size:14px;color:var(--muted);white-space:nowrap}
+.links a:hover{background:var(--surface);color:var(--fg)}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:grid;place-items:center}
+.icon-btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding-block:72px 56px;align-items:center}
+.hero>*{min-width:0}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:13px}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--sage-fill)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);margin-top:20px}
+.hero h1 em{font-style:normal;color:var(--terra-ink)}
+.hero .role{margin-top:14px;font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;color:var(--sage-ink)}
+.hero .lede{margin-top:20px;max-width:56ch;color:var(--muted);font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--sage-fill);color:var(--on-sage);border-color:transparent}
+.btn:hover{filter:brightness(1.05)}
+
+/* panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:16px}
+.big{display:flex;align-items:baseline;gap:10px}
+.big strong{font-family:var(--f-display);font-size:56px;line-height:1;font-weight:700;color:var(--gold-ink);font-variant-numeric:tabular-nums}
+.big span{color:var(--muted);font-size:14px}
+.bars{display:grid;gap:12px;margin-top:20px}
+.bar{display:grid;grid-template-columns:76px 1fr 56px;gap:12px;align-items:center;font-size:14px}
+.bar .track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:var(--sage-fill)}
+.bar:first-child .fill{background:var(--gold-fill)}
+.bar output{font-family:var(--f-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.panel small{display:block;margin-top:18px;color:var(--muted);font-size:12.5px;line-height:1.5}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:22px 20px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats strong{display:block;font-family:var(--f-display);font-size:36px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats span{font-size:13.5px;color:var(--muted)}
+
+/* sections */
+section{padding-block:80px 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(30px,4vw,44px)}
+.sec-head p{max-width:46ch;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about>*{min-width:0}
+.about p+p{margin-top:14px}
+.facts{display:grid;gap:0;border-top:1px solid var(--line);align-self:start}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+dl{margin:0}
+
+/* filters + projects */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 14px var(--f-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{columns:310px;column-gap:20px}
+.grid .card{break-inside:avoid;width:100%;margin-bottom:20px}
+.card{display:flex;flex-direction:column;gap:14px;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:22px;cursor:pointer;color:inherit;font:inherit;min-width:0;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card h3{font-size:23px}
+.card p{color:var(--muted);font-size:15px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font:500 11.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.b-ind{background:var(--sage-fill);color:var(--on-sage)}
+.b-team{background:var(--terra-ink);color:var(--bg)}
+.b-wip{background:var(--gold-fill);color:var(--on-gold)}
+.b-study{background:var(--line);color:var(--fg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card .stack{margin-top:auto;padding-top:4px}
+.tag{font:400 12px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.kpis{display:flex;flex-wrap:wrap;gap:22px}
+.kpis div strong{display:block;font:700 26px var(--f-display);color:var(--gold-ink);font-variant-numeric:tabular-nums}
+.kpis div span{font-size:12px;color:var(--muted)}
+.more{font-size:14px;font-weight:600;color:var(--terra-ink)}
+
+.card .shot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.gallery{display:grid;gap:14px}
+.gallery figure{margin:0;display:grid;gap:6px}
+.gallery img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.gallery figcaption{font-size:13.5px;color:var(--muted)}
+.d-actions{display:flex;flex-wrap:wrap;gap:12px}
+/* dialog */
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;background:var(--bg);color:var(--fg);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,16,30,.6)}
+.d-head{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;gap:16px;padding:22px 24px 16px;border-bottom:1px solid var(--line);align-items:start}
+.d-head h3{font-size:28px;margin-top:10px}
+.d-body{padding:22px 24px 28px;display:grid;gap:22px}
+.d-body h4{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage-ink);margin:0 0 8px}
+.d-body ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.note{border-left:3px solid var(--gold-fill);background:var(--surface);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.d-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.d-metrics div{background:var(--surface);border-radius:10px;padding:12px 14px}
+.d-metrics strong{display:block;font:700 22px var(--f-display);color:var(--gold-ink);font-variant-numeric:tabular-nums}
+.d-metrics span{font-size:12.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tbl{overflow-x:auto}
+
+/* timeline */
+.tl{display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.job>*{min-width:0}
+.job .when{font-family:var(--f-mono);font-size:13px;color:var(--muted);line-height:1.7}
+.job .when b{display:inline-block;margin-top:6px;font-weight:500;color:var(--on-gold);background:var(--gold-fill);border-radius:99px;padding:1px 10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.job h3{font-size:22px}
+.job .org{color:var(--terra-ink);font-weight:600;margin-top:2px}
+.job ul{margin:12px 0 0;padding-left:20px;display:grid;gap:5px;color:var(--muted)}
+.job .sub{margin-top:16px;font-weight:600}
+.job .sub a{font-weight:400;font-size:13.5px;color:var(--sage-ink)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.skill{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.skill h3{font-size:18px;margin-bottom:12px}
+.skill .tag{color:var(--fg)}
+.skill .tag.soft{color:var(--muted);border-style:dashed}
+.legend{margin-top:14px;font-size:13.5px;color:var(--muted)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.two>*{min-width:0}
+.item{padding:18px 0;border-bottom:1px solid var(--line)}
+.item:first-of-type{border-top:1px solid var(--line)}
+.item h3{font-size:19px}
+.item p,.item li{color:var(--muted);font-size:15px}
+.item ul{margin:8px 0 0;padding-left:20px}
+.item .mono{margin-top:4px}
+
+/* contact */
+.contact{background:var(--sage-fill);color:var(--on-sage);border-radius:20px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.contact>*{min-width:0}
+.contact h2{font-size:clamp(30px,4vw,46px)}
+.contact p{margin-top:12px;opacity:.9;max-width:44ch}
+.contact .btn{background:var(--bg);color:var(--fg);border-color:transparent;width:100%;justify-content:space-between}
+.contact .col{display:grid;gap:10px}
+.mail{font-family:var(--f-mono);font-size:13px;overflow-wrap:anywhere}
+footer{padding-block:40px max(40px,env(safe-area-inset-bottom,0px));color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media (max-width:860px){
+  .hero,.about,.two,.contact{grid-template-columns:1fr}
+  .hero{padding-block:48px 40px;gap:32px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){border-left:0;padding-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .card.feature{grid-column:auto}
+  .job{grid-template-columns:1fr;gap:8px}
+  .contact{padding:28px 22px}
+  section{padding-block:60px 0}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">NMK<i>.</i> <span>Nada Mohamed Khalil</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#more">Education</a><a href="#contact">Contact</a>
+    </div>
+    <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <span class="status"><b></b> Open to junior ML, data science, data analysis and AI roles · On-site, remote, part-time, full-time, freelance</span>
+      <h1>Turning data into <em>intelligence.</em></h1>
+      <p class="role">Junior Machine Learning Engineer · Data Scientist · AI &amp; Data Analyst / Power BI</p>
+      <p class="lede">I'm Nada, a Computer and Information Sciences graduate (Scientific Computing, Ain Shams University) based in Giza. I build end-to-end machine learning projects, analyze data for decisions, and teach AI to students across the Gulf.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="https://github.com/NadaMohamed2004" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <aside class="panel" aria-label="CancelIQ model results">
+      <div class="panel-head"><span class="mono">CancelIQ · final model</span><span class="mono">Chronological holdout</span></div>
+      <div class="big"><strong>0.885</strong><span>ROC-AUC, calibrated XGBoost</span></div>
+      <div class="bars">
+        <div class="bar"><span>Accuracy</span><div class="track"><div class="fill" style="width:79.49%"></div></div><output>79.49%</output></div>
+        <div class="bar"><span>Precision</span><div class="track"><div class="fill" style="width:76.54%"></div></div><output>76.54%</output></div>
+        <div class="bar"><span>Recall</span><div class="track"><div class="fill" style="width:71.70%"></div></div><output>71.70%</output></div>
+        <div class="bar"><span>F1-score</span><div class="track"><div class="fill" style="width:74.04%"></div></div><output>74.04%</output></div>
+      </div>
+      <small>Individual project. Six model families compared on about 119K hotel bookings. Deployed locally, not hosted online.</small>
+    </aside>
+  </header>
+
+  <div class="stats">
+    <div><strong>119K+</strong><span>hotel bookings analyzed in CancelIQ</span></div>
+    <div><strong>3,000+</strong><span>applicants to the DSC internship I was selected from</span></div>
+    <div><strong>~82 hrs</strong><span>of AI teaching in Saudi Arabia, Qatar and the UAE</span></div>
+    <div><strong>7</strong><span>featured projects across ML, GenAI and BI</span></div>
+  </div>
+
+  <section id="about">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about">
+      <div>
+        <p>My work sits between machine learning and data analytics. I clean and validate data, engineer features, train and compare models, and explain the results in dashboards and plain language.</p>
+        <p>I care about honest evaluation: chronological splits, leakage checks, calibrated probabilities and baselines to beat. I also teach Machine Learning, Deep Learning, NLP and Computer Vision, which keeps me explaining ideas clearly.</p>
+        <p>I'm looking for junior roles in machine learning engineering, applied AI, data science and data analysis, on-site or remote, part-time, full-time or freelance, plus teaching work.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Location</dt><dd>Giza, Egypt</dd></div>
+        <div><dt>Degree</dt><dd>B.Sc. Computer and Information Sciences, Scientific Computing. Ain Shams University, July 2026</dd></div>
+        <div><dt>Languages</dt><dd>Arabic (native), English (professional working)</dd></div>
+        <div><dt>Looking for</dt><dd>Junior ML Engineer, Data Scientist, AI Engineer, Data Analyst / BI Analyst, CV and NLP roles, AI instructor</dd></div>
+        <div><dt>Open to</dt><dd>On-site, remote, part-time, full-time, freelance</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><h2>Experience</h2><p>Internships, teaching and a selective program, newest first.</p></div>
+    <div class="tl">
+      <article class="job">
+        <div class="when">Oct 2026 – Dec 2026<br>Remote<br><b>Ongoing</b></div>
+        <div>
+          <h3>Data Science &amp; Analytics Intern</h3>
+          <div class="org">DSC Internship Program · AI &amp; Deep Tech Track, Squad Epsilon (AI Pod)</div>
+          <ul>
+            <li>Selected from 3,000+ applicants for an 8-week, mentor-led program with client-commissioned project work, weekly graded technical tasks and cross-track squads.</li>
+            <li>Practicing client discovery and stakeholder analysis (business week with TIEC), code review, prompt specification and AI usage logs.</li>
+          </ul>
+          <div class="sub">Data Audit &amp; Decision Threshold Library <a href="https://github.com/NadaMohamed2004/dsc26-ai-w02" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <ul>
+            <li>Automated checks for missing and blank values, duplicate IDs and rows, bad timestamps, class imbalance and target leakage, in a fraud-detection scenario.</li>
+            <li>Precision, recall, precision@k and cost-based threshold selection, tested with pytest. The data is synthetic.</li>
+          </ul>
+          <div class="sub">Cash-on-Delivery Failure Prediction <a href="https://github.com/NadaMohamed2004/dsc26-ai-w03" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <ul>
+            <li>Baseline model with point-in-time customer history features to prevent leakage, a chronological split and a scikit-learn pipeline that handles missing and unseen values.</li>
+            <li>Evaluated with ROC-AUC, PR-AUC and Brier score against a dummy baseline. On the chronological test set, PR-AUC was 0.35 against 0.22 for the dummy, ROC-AUC 0.64 and Brier 0.164 against 0.172. The data is synthetic.</li>
+          </ul>
+          <div class="sub">Hisn: Security Alert Triage Loop <a href="https://github.com/NadaMohamed2004/dsc26-ai-w06" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <ul>
+            <li>Built the core of a night-shift security copilot: tools for asset lookup, runbook search (offline retrieval over ten runbooks) and related-alert counts, exposed through an MCP server.</li>
+            <li>Wrote the triage loop so the model proposes and the code checks: tool arguments are validated against schemas, invalid answers are repaired up to three times, citations must come from runbooks actually returned, and the loop can never close an alert.</li>
+            <li>Treated alert text as untrusted data to resist a prompt injection planted in a log line, and tested the loop against a scripted model that misbehaves. Logged AI usage in the repo.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">May 2026 – Present<br>Remote<br><b>~82 teaching hrs</b></div>
+        <div>
+          <h3>AI Instructor</h3>
+          <div class="org">Al Fareeda Educational Academy</div>
+          <ul>
+            <li>Teach AI and Computer Science to students in Saudi Arabia, Qatar and the UAE.</li>
+            <li>Prepare structured lessons, explain algorithms through practical examples and keep developing teaching material.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">Aug 2025 – Sep 2025<br>Remote</div>
+        <div>
+          <h3>AI Intern</h3>
+          <div class="org">Information Technology Institute (ITI)</div>
+          <ul><li>Python, data preparation, probability and statistics for ML, with NumPy, Pandas and Scikit-learn, plus an introduction to TensorFlow.</li></ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">Jul 2025 – Aug 2025<br>Remote</div>
+        <div>
+          <h3>Advanced Data Analysis Intern</h3>
+          <div class="org">National Telecommunication Institute (NTI)</div>
+          <ul><li>Python and SQL analysis, data cleaning, feature engineering, EDA, statistical analysis, Excel and BI reporting.</li></ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">Aug 2024 – Oct 2024<br>Remote</div>
+        <div>
+          <h3>Data Analysis Intern</h3>
+          <div class="org">Neuronetix &amp; HCODE</div>
+          <ul><li>Cleaned datasets, found trends with Python, Pandas and SQL, and built Power BI reports and KPI visuals.</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><h2>Projects</h2><p>Each card is labeled by my role: individual work, a team project where I owned a part, or work in progress. Open a card for details.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2>Skills</h2><p>Solid outline means used in projects or work. Dashed means exposure through training or team projects.</p></div>
+    <div class="skills" id="skillgrid"></div>
+  </section>
+
+  <section id="more">
+    <div class="two">
+      <div>
+        <div class="sec-head"><h2>Education</h2></div>
+        <div class="item">
+          <h3>B.Sc. Computer and Information Sciences</h3>
+          <p>Scientific Computing Department, Ain Shams University, Cairo. Graduated July 2026.</p>
+          <p style="margin-top:8px">Machine Learning, Neural Networks and Deep Learning, Computer Vision, Data Mining and Visualization, Statistical Computing, Probability and Statistics, Signal Processing, Databases, Data Structures and Algorithms.</p>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head"><h2>Community</h2></div>
+        <div class="item">
+          <h3>SUPPORT ASU · Network Support Track</h3>
+          <p class="mono">Member 2023–24 · Vice Head 2024–25</p>
+          <ul><li>Gave four technical sessions to members.</li><li>Organized community activities and coordinated members.</li></ul>
+        </div>
+        <div class="item">
+          <h3>NASA Space Apps Challenge 2025 · Obour</h3>
+          <p class="mono">Volunteer · Technical Mentor · Operations Committee</p>
+          <ul><li>Supported participants with technical guidance and data-related activities.</li><li>Helped run event operations and coordination.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <h2>Let's build something with data.</h2>
+        <p>I'm available for junior ML, data analysis and AI roles, on-site, remote, part-time, full-time or freelance, and for teaching. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="col">
+        <button class="btn" id="copy" type="button"><span class="mail">nadamohamedkhalil7@gmail.com</span><span id="copyl">Copy</span></button>
+        <a class="btn" href="https://linkedin.com/in/nada-mohamed-539795280" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+        <a class="btn" href="https://github.com/NadaMohamed2004" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>Nada Mohamed Khalil · Giza, Egypt</span><span>Open to junior ML, data analysis and AI roles</span></footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="d-head"><div><div class="row" id="dbadges"></div><h3 id="dt"></h3></div>
+    <button class="icon-btn" id="dclose" aria-label="Close project details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="d-body" id="dbody"></div>
+</dialog>
+
+<dialog id="demo" aria-label="CancelIQ assistant" style="width:min(1100px,calc(100vw - 24px));height:calc(100vh - 32px)">
+  <div class="d-head" style="padding:12px 16px"><span class="mono">CancelIQ assistant · runs in your browser</span>
+    <button class="icon-btn" id="democlose" aria-label="Close assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <iframe id="demoframe" title="CancelIQ assistant" style="width:100%;height:calc(100% - 62px);border:0;display:block;background:var(--bg)"></iframe>
+</dialog>
+<script>
+const GH="https://github.com/NadaMohamed2004/";
+const BT={ind:["Individual","b-ind"],team:["Team project","b-team"],gp:["Graduation project","b-team"],wip:["In progress","b-wip"],study:["Coursework","b-study"]};
+const P=[
+{id:"canceliq",img:"img/01_dashboard_overview.png",demo:"canceliq-assistant.html",title:"CancelIQ",sub:"Hotel Booking Cancellation Intelligence",bt:"ind",cat:["ML","GenAI","Data"],feature:true,
+ blurb:"End-to-end ML on 119,389 hotel bookings to flag risky reservations early. Calibrated XGBoost, Power BI dashboard and a bilingual browser assistant.",
+ kpis:[["0.885","ROC-AUC"],["79.49%","Accuracy"],["6","model families"]],
+ stack:["Python","XGBoost","Scikit-learn","SHAP","Statistics","Power BI","DAX","Power Query"],link:GH+"CancelIQ",
+ problem:"Cancellations cost hotels revenue, waste room allocation and add operational uncertainty. The goal was to estimate cancellation risk early enough to support better reservation management.",
+ role:["Cleaned and validated 119,389 bookings: missing values, invalid records, personal data, and removed leakage features.","Engineered business features such as total nights, estimated revenue, lead-time category and guest cancellation rate, and documented them in a data dictionary and schema.","Statistics: backed every visual finding with a formal test, using Chi-square with Cramér's V for categorical variables and Mann-Whitney U for numeric ones, and correlation analysis to catch redundant features. Deposit type, previous cancellations, market segment and lead time came out as key drivers, reported as association, not causation.","Machine learning: split the data chronologically (80/20) instead of randomly, and fit preprocessing on the training data only. Trained and tuned six model families under the same temporal cross-validation (four expanding-window folds), selected XGBoost, calibrated it with Platt scaling and evaluated it once on the unseen holdout.","Power BI: built a three-page dashboard (KPIs, SHAP-based drivers, risk calculator with a revenue-at-risk waiting list) on a data model of several tables.","Power Query: loaded and shaped the scored bookings, feature importance and scenario tables before modeling.","Data modeling: defined relationships between the model tables, and created new tables, including what-if input tables (ADR, lead time, special requests, prior cancellations), a risk scenario grid and importance clusters.","DAX: wrote a dedicated measures table, including Cancellation Rate, Total Revenue, Revenue at Risk, Lost Revenue, High Risk %, Repeat Guest Rate, Selected Scenario Risk and a revenue-ranked waiting list.","Designed a SQL Server database in Third Normal Form (11 tables, 10 views) with a staging and ETL workflow, and analyzed cancellations, revenue and ADR, hotel types, lead time, deposit type and booking behavior. About 37% of bookings (44,224) were cancelled; average ADR was €101.8.",
+ "Packaged the model and preprocessing for reproducible local use, with command-line batch scoring and a local data API.","Built a bilingual Arabic/English assistant that answers dashboard questions and scores a booking by running the XGBoost model in the browser. You can try it from this page."],
+ metrics:[["0.885","ROC-AUC"],["79.49%","Accuracy"],["76.54%","Precision"],["71.70%","Recall"],["74.04%","F1-score"]],
+ shots:[["img/01_dashboard_overview.png","Power BI, Overview: 119,389 bookings, 37.04% cancelled, revenue by deposit type and hotel mix."],["img/02_cancellation_drivers.png","Power BI, Cancellation Drivers: segment breakdowns next to the model's feature importances."],["img/03_risk_calculator_waiting_list.png","Power BI, Risk Calculator & Waiting List: scenario sliders and a waiting list ranked by expected value."],["img/04_chatbot_assistant_en.png","Bilingual assistant, English: dashboard Q&A and a booking risk calculator."],["img/05_chatbot_assistant_ar.png","Bilingual assistant, Arabic: the same tool mirrored right to left."]],
+ note:"Deposit type had the strongest association with cancellation (Cramér\'s V = 0.4815), followed by lead time (0.3785). Metrics are from the chronological holdout test set. Deployed locally, not a publicly hosted cloud application."},
+{id:"adhera",title:"Adhera",sub:"Multimodal ADHD detection and treatment",bt:"gp",cat:["ML","DL","GenAI"],
+ blurb:"Graduation project that combines questionnaire, facial expression, MRI, EEG and eye-tracking models with an Android app for assessment and treatment support. I developed the questionnaire, facial-expression and MRI models.",
+ kpis:[["95.5%","questionnaire acc."],["0.783","MRI ROC-AUC"],["5","modalities"]],
+ stack:["PyTorch","XGBoost","Transformers","LSTM","Computer Vision","Medical imaging","Kotlin","Jetpack Compose"],link:GH+"Adhera",
+ problem:"ADHD symptoms overlap with other conditions such as anxiety and learning difficulties, so diagnosis is inconsistent. Current methods rely on subjective behavioral assessments, while tools like EEG, MRI and gaze tracking stay disconnected, and traditional treatment lacks long-term engagement and monitoring. The project builds one system that combines several diagnostic inputs with continuous, engaging treatment support.",
+ role:["Prepared data for model development.","Questionnaire model: XGBoost, compared with Random Forest, on the TRAQ10, DASS21 and AVDI scales.","Facial-expression model in PyTorch: a two-stream network with an EfficientNet-V2 feature extractor and an LSTM over video frames.","MRI model in PyTorch: an FT-Transformer on 117 brain-region features, trained with weighted binary cross-entropy, Adam, early stopping and a threshold search, compared with CatBoost.","Trained and evaluated these three models.","Android app (Kotlin, Jetpack Compose): built the Habit Tracker, with habit creation, reminders, performance analytics and a local database.","Android app: built the Color Match game, a 45-second response-inhibition game where players judge whether a word's meaning matches its text color, with countdown, scoring, streak multiplier and pause.","Hand-wrote both features as separate modules with their own ViewModels and screens."],
+ system:"The team built an Android app (Kotlin, Jetpack Compose) with a FastAPI backend. Users answer a questionnaire, take a camera-based focus test and upload MRI and EEG files. Each input goes to its own independent model, and the results are combined into one ADHD assessment report. The app also offers treatment support: a to-do list, a habit tracker and the Color Match focus game (both built by me), the Ebb & Flow and Memory Matrix games and an AI chatbot.",
+ table:{head:["Modality","Model","Reported result","My part"],rows:[["Questionnaire","XGBoost","95.5% accuracy, AUC 0.988","Yes"],["Facial expression","EfficientNet-V2 + LSTM","82% accuracy (figure from the reference paper)","Yes"],["MRI","FT-Transformer","75.4% accuracy, ROC-AUC 0.783","Yes"],["EEG","CNN1D","92.7% segment-level accuracy (figure from the reference paper)","Teammates"],["Eye tracking","Transformer","84.44% accuracy, AUROC 90.5%","Teammates"],["Habit Tracker (app)","Kotlin, Jetpack Compose","Feature, no model","Yes"],["Color Match game (app)","Kotlin, Jetpack Compose","Feature, no model","Yes"]]},
+ note:"Questionnaire and MRI results come from the team's final seminar slides. The facial-expression and EEG figures are the reference paper's results, not measured by our team, so they are not claimed as ours. The FastAPI backend, EEG and eye-tracking models and the rest of the app were built by teammates. My part is the questionnaire, facial-expression and MRI models, plus the Habit Tracker and Color Match game in the app. The MRI model's accuracy fell to between 0.50 and 0.73 when tested on a different site, so it does not generalize reliably yet."},
+{id:"rag",title:"Hiring Intelligence RAG",sub:"Arabic and English resume search with RAG",bt:"team",cat:["DL","GenAI"],
+ blurb:"Team RAG system that lets recruiters search 63 resumes in Arabic and English by meaning. I built the parsing, chunking, preprocessing, embeddings and vector database.",
+ kpis:[["63","resumes"],["131","pages"],["489","chunks"]],
+ stack:["Python","RAG","ChromaDB","Sentence-Transformers","PyMuPDF"],link:GH+"Hiring-Intelligence-RAG",
+ problem:"Recruiters need to find candidates by meaning, not keywords, across messy PDF resumes in Arabic and English. The course brief required real unstructured documents, custom parsing logic and a containerized FastAPI backend.",
+ role:["Parsing: extracted text from 63 raw PDF resumes (131 pages) with PyMuPDF, with no failed files.","Preprocessing: text normalization, noise removal and Arabic normalization.","Chunking: section-aware splitting into 489 chunks of up to 1,000 characters with 100 characters of overlap.","Embeddings and vector database: multilingual sentence embeddings (paraphrase-multilingual-mpnet-base-v2) stored in ChromaDB with cosine similarity."],
+ metrics:[["63","Resumes"],["131","Pages"],["489","Chunks"],["0","Failed files"]],
+ note:"Team project for an NLP course. A teammate built the FastAPI backend and the LLM provider layer (OpenAI, Gemini and Ollama), and another teammate containerized the system with Docker. My part is the data pipeline up to the vector database."},
+{id:"airbnb",img:"img/airbnb_dashboard_1.png",title:"Guest Satisfaction Prediction",sub:"Airbnb listings · San Diego",bt:"ind",cat:["ML","Data"],
+ blurb:"Predicting guest review ratings from 8,724 listings with 69 features. Nine regression models compared, plus a two-page Power BI dashboard.",
+ kpis:[["8,724","listings"],["9","models compared"],["95.30","avg rating (data)"]],
+ stack:["Python","NLTK","TF-IDF","TextBlob","XGBoost","LightGBM","CatBoost","Statistics","Power BI"],link:GH+"Guest-Satisfaction-Prediction-Airbnb",
+ problem:"Predict a listing's guest review rating (review_scores_rating) from its features, and show a business audience what drives guest satisfaction.",
+ role:["Preprocessing: fixed numeric columns stored as text, handled nulls with mode, median or zero depending on each column's distribution, floored count columns such as bedrooms, and treated outliers with the IQR method on 14 numeric columns.","Text processing (NLP): cleaned text, expanded contractions, tokenized and removed stopwords with NLTK, and lemmatized with WordNet.","Text features: TF-IDF on seven text columns (up to 1,000 terms each), reduced with Truncated SVD to 35 components per column, plus TextBlob sentiment scores for host, interaction and neighborhood text.","Normalization: standardized messy short-text columns (casing, merged words, acronyms), then compared Min-Max, Standard and Robust scalers and chose the Robust Scaler.","Encoding: label encoding for high-cardinality categories, 0/1 mapping for boolean columns, and ranked mapping for ordered columns (response time, bed type, cancellation policy).","Feature engineering: counted amenities per category, split host location into country and state, and built years_active, reviews_per_day and total_cost from date and price columns.","Feature selection: ranked features by correlation with the target and kept the top 35. Split 80/20 with a fixed random state.","Machine learning in Python: trained and compared nine regression models with 5-fold cross-validation and grid search. The stacking model combines LightGBM and CatBoost with an XGBoost meta-model.","Built a two-page Power BI dashboard on guest satisfaction and its influencing factors, with map, treemap, scatter, gauge, donut and slicer visuals."],
+ metrics:[["0.164","R\u00b2, Stacking"],["0.163","R\u00b2, XGBoost"],["16.24","MSE, Stacking"],["4.03","RMSE, Stacking"],["95.30","Average rating in data"]],
+ shots:[["img/airbnb_dashboard_1.png","Power BI page 1: what drives success, from superhosts and response time to price by room type and city."],["img/airbnb_dashboard_2.png","Power BI page 2: rating distribution and how bedrooms, price, property type and instant booking relate to rating."],["img/airbnb_r2.png","R\u00b2 on the test set for all nine models."],["img/airbnb_mse.png","Mean squared error on the test set for all nine models."]],
+ note:"Results on a held-out test set. The ensemble models were best, but R\u00b2 is about 0.16, so listing features explain only a small part of the variation in ratings. The 95.30 figure is the average rating in the dataset, shown on the dashboard. It is not a model score."},
+{id:"eogcalc",img:"img/eog_ranking.png",title:"EOG-Based Calculator",sub:"Eye-movement signals \u00b7 HCI course project",bt:"study",cat:["ML"],
+ blurb:"Classifying eye movements (up, down, left, right, blink) from EOG signals with an SVM, comparing wavelet, autoregressive, statistical and raw-sample features for a gaze-controlled calculator.",
+ kpis:[["5","eye-movement classes"],["12","feature sets compared"],["95%","best test acc. (20 samples)"]],
+ stack:["Python","SciPy","PyWavelets","statsmodels","Scikit-learn","SVM"],link:GH+"EOG-Based-Calculator",
+ problem:"Let a user pick digits and operations on a calculator using only eye movements and blinks, so the signal classifier has to tell five EOG movements apart from very little data. The course brief required traditional machine learning only, with data supplied by the teaching assistants.",
+ role:["Loaded horizontal and vertical EOG recordings per trial and joined them into one signal per trial, labelled up, down, left, right or blink.","Preprocessing: 0.5\u201320 Hz Butterworth band-pass filter at 176 Hz.","Feature extraction: db4 wavelet coefficients (level 3) summarised by mean, standard deviation, energy and peak; 3 autoregressive coefficients; six statistical features; and raw samples padded or cut to a fixed length.","Feature selection: ANOVA F-score to keep the 90 most informative raw samples.","Classification: SVM with grid search over RBF, linear and polynomial kernels, 5-fold cross-validation and standardization.","Evaluation: compared 12 feature combinations, with per-class accuracy, confusion matrices and a kernel comparison (linear 90.0%, RBF 85.0%, polynomial 60.0% on one feature set)."],
+ table:{head:["Feature set","Test accuracy"],rows:[["Top-90 raw + wavelet","95%"],["Top-90 raw + AR + wavelet","95%"],["Statistical only","90%"],["Raw samples","75%"],["Wavelet only","70%"],["AR only","60%"]]},
+ shots:[["img/eog_ranking.png","Test accuracy of every feature combination."],["img/eog_confusion.png","Confusion matrices for the feature sets."]],
+ note:"Coursework for an HCI class. The repository holds the data, the preprocessing and classification script and the result plots, not the calculator interface. Accuracies come from a 20% split of a very small dataset, about 20 test samples, so each sample is worth 5 points and the numbers are only indicative. The top-90 feature selection was computed on all data before the split, which makes the 95% figures optimistic."},
+{id:"employee",img:"img/employee_dashboard.jpg",title:"Employee Insights",sub:"Workforce dashboards in Power BI and Tableau",bt:"ind",cat:["Data"],
+ blurb:"Power BI and Tableau dashboards on an employee dataset of 689 records across five countries: headcount, salary, overtime and department mix.",
+ kpis:[["689","employees"],["5","countries"],["2","BI tools"]],
+ stack:["Power BI","Power Query","Tableau","Excel"],link:GH+"employee-insights-power-bi",
+ problem:"Show how employees are distributed, paid and used across countries, departments and centers, in a form managers can explore.",
+ role:["Cleaned and shaped the employee data with Power Query.","Built a two-page Power BI report: headcount by year of appointment, gender split, employees and salary by country, salary by department, job rate and overtime hours by department and center.","Used a map, treemap, scatter plot, donut and pie charts, bar and line charts, cards and a matrix.","Also built dashboards in Tableau."],
+ metrics:[["689","Employees"],["5","Countries"],["15","Fields per employee"]],
+ shots:[["img/employee_dashboard.jpg","Power BI Employee Overview: map of employees by country, annual salary treemap, salary versus years, job rate and overtime by department."]]},
+{id:"sales",img:"img/sales_dashboard.jpg",title:"Sales Analysis",sub:"Excel sales dashboard",bt:"ind",cat:"Data",
+ blurb:"Interactive Excel dashboard built from a cleaned sales dataset, with Pivot Tables, charts and slicers for product, region and date.",
+ kpis:[["2.30M","total sales"],["286K","total profit"],["9,994","orders"]],
+ stack:["Excel","Pivot Tables","Slicers","Conditional formatting"],link:GH+"sales-analysis-excel-dashboard",
+ problem:"Make sales performance easy to explore without code: one dashboard that answers what sells, where, to whom and how profitably.",
+ role:["Cleaned and prepared the dataset inside Excel.","Built Pivot Tables for dynamic summaries by category, region, segment, customer, sub-category and ship mode.","Added interactive slicers to filter by product, region and date.","Built column, line, pie and doughnut charts, including profit per month, top 5 customers by sales and profit versus discount.","Designed the dashboard layout with custom and conditional formatting.","Formulas: SUM, MAX, MIN, MONTH, YEAR, TEXT, IF, SUMIFS and COUNTIF, for totals, monthly and yearly trends and conditional aggregation."],
+ metrics:[["2,297,200.86","Total sales"],["286,397.02","Total profit"],["37,873","Total quantity"],["9,994","Count of orders"]],
+ shots:[["img/sales_dashboard.jpg","The Excel dashboard: four KPI cards, sales by category, profit per month, top customers, regional breakdowns and slicers."]]},
+];
+const CATS=["All","ML","DL","GenAI","Data"];
+const CL={All:"All",ML:"Machine learning",DL:"Deep learning",GenAI:"Generative AI",Data:"Data & BI",Other:"Software & other"};
+const S=[
+ ["Programming & data",["Python","SQL","Pandas","NumPy","SciPy","Excel","C++"],[]],
+ ["Machine learning",["Feature engineering","Classification","Regression","XGBoost","LightGBM","Scikit-learn","Hyperparameter tuning","Model calibration","Threshold optimization","Leakage detection","Cross-validation","Random Forest","SVM"],[]],
+ ["Deep learning & AI",["PyTorch","TensorFlow","Keras","CNNs","Transformers","Self-attention","NLP","Signal processing"],[]],
+ ["Generative AI",["RAG","Embeddings","Semantic search","ChromaDB","Prompt engineering","Gemini API"],[]],
+ ["Analytics & BI",["Power BI","DAX","Power Query","Tableau","EDA","Statistical analysis","Hypothesis testing","KPI reporting","Pivot tables"],[]],
+ ["Databases & engineering",["SQL Server","Database design","Normalization","ETL","Git & GitHub","pytest","scikit-learn pipelines"],["FastAPI"]]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cat="All";
+function renderGrid(){
+  $("#grid").innerHTML=P.filter(p=>cat==="All"||[].concat(p.cat).includes(cat)).map(p=>{
+    const [bl,bc]=BT[p.bt];
+    return `<button class="card${p.feature&&cat==="All"?" feature":""}" data-id="${p.id}" type="button">
+      ${p.img?`<img class="shot" src="${p.img}" alt="${esc(p.title)} dashboard screenshot" loading="lazy">`:""}
+      <div class="row"><span class="badge ${bc}">${bl}</span></div>
+      <div><h3>${esc(p.title)}</h3><div class="mono" style="margin-top:6px">${esc(p.sub)}</div></div>
+      <p>${esc(p.blurb)}</p>
+      ${p.kpis?`<div class="kpis">${p.kpis.map(k=>`<div><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("")}</div>`:""}
+      <div class="row stack">${p.stack.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <span class="more">View details →</span></button>`}).join("");
+}
+$("#chips").innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c==="All"}">${CL[c]}</button>`).join("");
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGrid()});
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openP(c.dataset.id)});
+function openP(id){
+  const p=P.find(x=>x.id===id);const [bl,bc]=BT[p.bt];
+  $("#dbadges").innerHTML=`<span class="badge ${bc}">${bl}</span><span class="mono">${esc(p.sub)}</span>`;
+  $("#dt").textContent=p.title;
+  let h=`<div><h4>The problem</h4><p>${esc(p.problem)}</p></div>`;
+  if(p.metrics)h+=`<div class="d-metrics">${p.metrics.map(m=>`<div><strong>${m[0]}</strong><span>${m[1]}</span></div>`).join("")}</div>`;
+  h+=`<div><h4>${(p.bt==="team"||p.bt==="gp")?"What I worked on":"What I did"}</h4><ul>${p.role.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`;
+  if(p.system)h+=`<div><h4>How the system fits together</h4><p>${esc(p.system)}</p></div>`;
+  if(p.table)h+=`<div class="tbl"><table><thead><tr>${p.table.head.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${p.table.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if(p.note)h+=`<div class="note">${esc(p.note)}</div>`;
+  if(p.shots)h+=`<div><h4>Screenshots</h4><div class="gallery">${p.shots.map(x=>`<figure><a href="${x[0]}" target="_blank" rel="noopener"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></a><figcaption>${esc(x[1])}</figcaption></figure>`).join("")}</div></div>`;
+  h+=`<div><h4>Tech</h4><div class="row">${p.stack.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>`;
+  if(p.link||p.demo)h+=`<div class="d-actions">${p.demo?`<button class="btn primary" type="button" data-demo="${p.demo}">Try the assistant</button>`:""}${p.link?`<a class="btn${p.demo?"":" primary"}" href="${p.link}" target="_blank" rel="noopener">View on GitHub ↗</a>`:""}</div>`;
+  $("#dbody").innerHTML=h;
+  $("#dlg").showModal();$("#dlg").scrollTop=0;
+}
+$("#dclose").onclick=()=>$("#dlg").close();
+$("#dbody").addEventListener("click",e=>{const b=e.target.closest("[data-demo]");if(!b)return;$("#demoframe").src=b.dataset.demo;$("#demo").showModal()});
+$("#democlose").onclick=()=>{$("#demo").close();$("#demoframe").removeAttribute("src")};
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+$("#skillgrid").innerHTML=S.map(s=>`<div class="skill"><h3>${s[0]}</h3><div class="row">${s[1].map(t=>`<span class="tag">${t}</span>`).join("")}${s[2].map(t=>`<span class="tag soft">${t}</span>`).join("")}</div></div>`).join("");
+renderGrid();
+$("#copy").onclick=async()=>{const t="nadamohamedkhalil7@gmail.com";try{await navigator.clipboard.writeText(t);$("#copyl").textContent="Copied"}catch(e){const r=document.createRange();r.selectNodeContents(document.querySelector(".mail"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("#copyl").textContent="Selected"}setTimeout(()=>$("#copyl").textContent="Copy",1800)};
+$("#theme").onclick=()=>{const d=document.documentElement;const dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark"};
+</script>
+
+</body></html>
